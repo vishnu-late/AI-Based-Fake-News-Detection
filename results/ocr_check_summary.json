@@ -1,0 +1,8 @@
+{
+  "images_tested": 20,
+  "mean_ocr_word_accuracy": 0.9931,
+  "min_ocr_word_accuracy": 0.9701,
+  "same_prediction_as_typed_text": 20,
+  "ocr_predictions_matching_dataset_label": 20,
+  "note": "Synthetic photo-like images rendered from 20 ISOT test articles (first ~1800 characters). Real newspaper photos can be harder to read."
+}

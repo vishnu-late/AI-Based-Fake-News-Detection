@@ -1,0 +1,67 @@
+======================================================================
+STEP 1-2: Loading the dataset and checking data quality
+======================================================================
+  raw_fake_articles: 23481
+  raw_real_articles: 21417
+  raw_total: 44898
+  missing_values_per_column: {'title': 0, 'text': 0, 'subject': 0, 'date': 0, 'label': 0}
+  empty_text_fields: 631
+  empty_title_fields: 0
+  duplicate_records_removed: 5795
+  records_with_conflicting_labels: 0
+  empty_records_removed: 0
+
+======================================================================
+STEP 3: Text pre-processing
+======================================================================
+Using cached pre-processed text from processed_news.csv (use --rebuild to redo pre-processing).
+  Final dataset: 39,098 articles (17,902 FAKE, 21,196 REAL)
+
+======================================================================
+STEP 4: Stratified 80/20 train-test split
+======================================================================
+  Training set: 31,278   Test set: 7,820
+
+======================================================================
+STEP 5: 5-fold stratified cross-validation on the training set
+        (TF-IDF is fitted inside each training fold - no leakage)
+======================================================================
+  Logistic Regression       macro F1 = 0.9827 ± 0.0011   (79.1 s)
+  Multinomial Naive Bayes   macro F1 = 0.9538 ± 0.0019   (78.0 s)
+  Linear SVM                macro F1 = 0.9900 ± 0.0011   (77.0 s)
+  Decision Tree             macro F1 = 0.9184 ± 0.0019   (177.6 s)
+  Random Forest             macro F1 = 0.9713 ± 0.0013   (186.8 s)
+
+======================================================================
+STEP 6: Selecting the best model by mean CV macro F1-score
+======================================================================
+  Selected model: Linear SVM
+
+======================================================================
+STEP 7: Final training on the full training set and ONE evaluation on the test set
+======================================================================
+  TF-IDF vocabulary size: 50,000 terms
+  Logistic Regression       accuracy = 0.9829   macro F1 = 0.9827
+  Multinomial Naive Bayes   accuracy = 0.9533   macro F1 = 0.9530
+  Linear SVM                accuracy = 0.9908   macro F1 = 0.9907
+  Decision Tree             accuracy = 0.9242   macro F1 = 0.9235
+  Random Forest             accuracy = 0.9705   macro F1 = 0.9702
+
+              precision    recall  f1-score   support
+
+        REAL     0.9910    0.9920    0.9915      4239
+        FAKE     0.9905    0.9894    0.9899      3581
+
+    accuracy                         0.9908      7820
+   macro avg     0.9908    0.9907    0.9907      7820
+weighted avg     0.9908    0.9908    0.9908      7820
+
+======================================================================
+STEP 8: Saving the TF-IDF vectorizer and the selected model
+======================================================================
+  Saved: /home/claude/fake_news_detection/models/tfidf_vectorizer.joblib
+  Saved: /home/claude/fake_news_detection/models/best_model.joblib
+  Saved: /home/claude/fake_news_detection/models/model_info.json
+  Results, tables and graphs: /home/claude/fake_news_detection/results
+
+Done. Start the web app with:  streamlit run app.py

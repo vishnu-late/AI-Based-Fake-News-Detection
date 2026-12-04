@@ -1,0 +1,72 @@
+{
+  "selected_model": "Linear SVM",
+  "selection_rule": "highest mean 5-fold CV macro F1-score on the training set",
+  "has_predict_proba": false,
+  "label_mapping": {
+    "0": "REAL",
+    "1": "FAKE"
+  },
+  "test_metrics": {
+    "Accuracy": 0.9907928388746803,
+    "Precision (macro)": 0.9907694503291811,
+    "Recall (macro)": 0.9906838396852039,
+    "F1 (macro)": 0.990726380187184,
+    "Precision (FAKE)": 0.9904948280682135,
+    "Recall (FAKE)": 0.9893884389835241,
+    "F1 (FAKE)": 0.9899413243922883,
+    "TN": 4205,
+    "FP": 34,
+    "FN": 38,
+    "TP": 3543,
+    "Training time (s)": 0.35
+  },
+  "cv_metrics": {
+    "CV Accuracy (mean)": 0.9901208853888755,
+    "CV Precision macro (mean)": 0.9902757832244212,
+    "CV Recall macro (mean)": 0.9898304158917306,
+    "CV F1 macro (mean)": 0.9900457760258699,
+    "CV F1 macro (std)": 0.0011220870263253158,
+    "CV time (s)": 77.0
+  },
+  "dataset": {
+    "raw_fake_articles": 23481,
+    "raw_real_articles": 21417,
+    "raw_total": 44898,
+    "missing_values_per_column": {
+      "title": 0,
+      "text": 0,
+      "subject": 0,
+      "date": 0,
+      "label": 0
+    },
+    "empty_text_fields": 631,
+    "empty_title_fields": 0,
+    "duplicate_records_removed": 5795,
+    "records_with_conflicting_labels": 0,
+    "empty_records_removed": 0,
+    "empty_after_preprocessing_removed": 5,
+    "final_records": 39098,
+    "final_fake": 17902,
+    "final_real": 21196,
+    "train_size": 31278,
+    "test_size": 7820
+  },
+  "tfidf_params": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.9,
+    "max_features": 50000,
+    "sublinear_tf": true
+  },
+  "random_state": 42,
+  "trained_on": "2026-12-04 16:09",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}

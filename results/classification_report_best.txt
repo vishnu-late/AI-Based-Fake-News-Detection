@@ -1,0 +1,11 @@
+Selected model: Linear SVM
+Test set size: 7820
+
+              precision    recall  f1-score   support
+
+        REAL     0.9910    0.9920    0.9915      4239
+        FAKE     0.9905    0.9894    0.9899      3581
+
+    accuracy                         0.9908      7820
+   macro avg     0.9908    0.9907    0.9907      7820
+weighted avg     0.9908    0.9908    0.9908      7820

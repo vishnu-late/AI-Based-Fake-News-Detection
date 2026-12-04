@@ -1,0 +1,23 @@
+{
+  "raw_fake_articles": 23481,
+  "raw_real_articles": 21417,
+  "raw_total": 44898,
+  "missing_values_per_column": {
+    "title": 0,
+    "text": 0,
+    "subject": 0,
+    "date": 0,
+    "label": 0
+  },
+  "empty_text_fields": 631,
+  "empty_title_fields": 0,
+  "duplicate_records_removed": 5795,
+  "records_with_conflicting_labels": 0,
+  "empty_records_removed": 0,
+  "empty_after_preprocessing_removed": 5,
+  "final_records": 39098,
+  "final_fake": 17902,
+  "final_real": 21196,
+  "train_size": 31278,
+  "test_size": 7820
+}
